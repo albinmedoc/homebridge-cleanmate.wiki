@@ -40,6 +40,31 @@ The request above is for calling the robot to go charging, the data looks like t
 }
 ```
 
+## Size prefix
+To get the first 8 characters of the request was a bit hard. At the start I saw no connection between the calls. But finally I figured it out. 
+It's the size of the request (the whole packet in bytes).
+
+The length of this section is 8 characters. 
+
+You have to convert the size to hexadecimal. Every pair of characters gets in reverse order, see example below.
+```
+private formatHexLength(length: number): string {
+  const hex = length.toString(16);
+  const temp = '0'.repeat(8 - hex.length) + hex;
+  let out = '';
+  for (let x = temp.length - 1; x > 0; x -= 2) {
+    out += temp[x - 1] + temp[x];
+  }
+  return out;
+}
+```
+### Steps
+Let's say for example the size of the request is 6600 which hex is 19C8.
+
+1. Add missing characters to make it a total of 8 characters (prepend)
+2. Reverse the characters in pairs (this will result in C8190000) 
+
+
 ## Commands
 
 ```
