@@ -55,4 +55,85 @@ The request above is for calling the robot to go charging, the data looks like t
 }
 ```
 
-All requests to the robot has the same signature, therefor cover the object for the value key below when we are explaining all commands.
+All requests to the robot has the same signature, therefore cover the object for the value key below when we are explaining all commands.
+Keep in mind, every value in the json has to be a string, even though it is a number.
+
+### Get status
+```
+{
+  state: '',
+  transitCmd: '98'
+}
+```
+
+### Start cleaning
+```
+{
+  start: '1',
+  transitCmd: '100'
+}
+```
+
+### Start cleaning with [WorkMode](https://github.com/albinmedoc/homebridge-cleanmate/wiki/Enums#workmode)
+```
+{
+  mode: WorkMode.toString(), // Make sure it's a string
+  transitCmd: '106'
+}
+```
+
+### Clean selected rooms
+```
+{
+  'opCmd': 'cleanBlocks',
+  cleanBlocks: [
+    {
+      'cleanNum': '1', // How many times to clean the room
+      'blockNum': RoomId.toString(), // The id of the room, make sure it's a string
+    }
+    // Add multiple rooms here
+  ]
+}
+```
+
+### Pause cleaning
+```
+{
+  pause: '1',
+  isStop: '0', // Don't know what this is
+  transitCmd: '102'
+}
+```
+
+### Go charging
+```
+{
+  charge: '1',
+  transitCmd: '104'
+}
+```
+
+### Change [MopMode](https://github.com/albinmedoc/homebridge-cleanmate/wiki/Enums#mopmode)
+```
+{
+  waterTank: MopMode.toString(), // Make sure it's a string
+  transitCmd: '145'
+}
+```
+
+### Set volume
+```
+{
+  volume: volume.toFixed(1), // Make sure it's a string, it should be a number between 1 and 2 with one decimal, 1 = 0%, 2 = 100%
+  voice: '',
+  transitCmd: '123'
+}
+```
+
+### Find robot
+```
+{
+  find: '',
+  transitCmd: '143'
+}
+```
