@@ -59,10 +59,20 @@ private formatHexLength(length: number): string {
 }
 ```
 ### Steps
-Let's say for example the size of the request is 6600 which hex is '19 C8'.
+Let's say for example the size of the request is 6600 which hex is 
+![19](https://img.shields.io/badge/-19-blue)
+![C8](https://img.shields.io/badge/-C8-orange).
 
-1. Prepend missing characters to make it a total of 8 characters, i.e '00 00 19 C8'
-2. Reverse the characters in pairs (this will result in 'C8 19 00 00') 
+1. Prepend missing characters to make it a total of 8 characters, i.e 
+![00](https://img.shields.io/badge/-00-red)
+![00](https://img.shields.io/badge/-00-green)
+![19](https://img.shields.io/badge/-19-blue)
+![C8](https://img.shields.io/badge/-C8-orange)
+2. Reverse the characters in pairs, this will result in 
+![C8](https://img.shields.io/badge/-C8-orange)
+![19](https://img.shields.io/badge/-19-blue)
+![00](https://img.shields.io/badge/-00-green)
+![00](https://img.shields.io/badge/-00-red)
 
 
 ## Commands
